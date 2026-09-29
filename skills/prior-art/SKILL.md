@@ -19,7 +19,7 @@ There are two input modes. They share the same search and report machinery; they
 2. Intake   → Idea: clarify + confirm statement | Patent: resolve doc, split claim 1 into elements, get cutoff date
 3. Plan     → product category + distinguishing elements + synonyms + likely CPC
 4. Search   → 3 faceted searches (core + two facets), read, then follow the citation trail of the best hits
-5. Report   → hedged landscape report (Patent mode adds an element-coverage table)
+5. Report   → plain-language landscape report with linked patents (detailed comparison on request)
 ```
 
 Reference files — read each when you reach its stage:
@@ -63,14 +63,14 @@ In the same message, show a 2–3 sentence third-person **idea statement** and a
    - *Number given* (any format — "US 9,162,553", "US 2011/0042995 A1", a UCID): `lookup_patent` (free) returns the UCID with its filing date, family id, and priority applications; then `fetch_patent_text` on the UCID for abstract and claims.
    - *Draft or claims pasted*: use the text as given. Don't search for the user's own document — an unpublished draft won't be in the index.
 2. **Split independent claim 1 into elements.** Label them E1, E2, … (the preamble, usually the product category, is E0). Merge trivial elements; aim for 3–7. These elements are what examiners compare references against, so they drive both your search facets and the report's coverage table. If there are other independent claims with materially different subject matter, note them briefly.
-3. **Prior-art cutoff date.** Prior art must predate the application's earliest priority (or filing) date. For a looked-up document, use its `filing_date` — unless a priority application ends in `-P` (a provisional, filed earlier; its year is in the id), in which case mention it and use the user's date if they know it, else the filing date. For a pasted draft, ask for the date once, in the same message as the element list, unless the user already gave it. If nobody knows it, proceed without a cutoff and split the report's results into before/after the document's publication.
+3. **Prior-art cutoff date.** Prior art must predate the application's earliest priority (or filing) date. For a looked-up document, use its `filing_date` — unless a priority application ends in `-P` (a provisional, filed earlier; its year is in the id), in which case mention it and use the user's date if they know it, else the filing date. For a pasted draft, ask for the date once, in the same message as the element list, unless the user already gave it. If nobody knows it, proceed as a landscape search and state the missing cutoff prominently. Split results before/after the source publication only if that publication date is actually known.
 4. **Confirm** the element list and cutoff in one message (skip if the user asked you to just run it).
 
 The derived statement and elements replace Idea mode's clarifying questions — the claims are the authoritative description.
 
 ## 3. Plan the search
 
-Work this out and show the user a compact version of it (a few lines) before searching:
+Work this out internally. Before searching, show only a few plain-language lines about the product features and scope you will search; do not expose query syntax, CPC codes, or internal labels:
 
 - **Product category** (1–2 concepts): what kind of thing the invention *is* — e.g. "vehicle awning", "espresso tamper". Every query includes the category, because a reference outside the category is rarely usable prior art and category-free queries drown in noise.
 - **Distinguishing elements** (2–4): what the invention *does or has* that makes it different — the mechanisms. In Patent mode these are the most specific claim elements.
@@ -109,16 +109,16 @@ Triage the returned titles (drop off-category ones; in Patent mode drop anything
 - **moderate**: same space, materially different mechanism or purpose
 - **weak**: shares only surface features
 
-In Patent mode, also note which claim elements each strong/moderate reference appears to disclose — you need this for the coverage table. Note kind codes as you go: B1/B2 = granted patent; A1/A2 = published application (may be pending, abandoned, or rejected).
+In Patent mode, also note which claim elements each strong/moderate reference appears to disclose — retain this for an optional coverage table. Note kind codes as you go: B1/B2 = granted patent; A1/A2 = published application (may be pending, abandoned, or rejected).
 
 ## 5. Report
 
-Follow `references/report-format.md` — the template for your mode, the crowdedness scale, and the hedged-language rules. The verdict begins "Based on this search…". Deliver the report in the conversation and offer to save it as a file.
+Follow `references/report-format.md`: lead with the practical finding and date/coverage limits, show 3–5 strongest matches, and link every patent reference to Google Patents. Keep raw search syntax and internal jargon out of reports and progress updates unless explicitly requested. Offer the full ranking or claim-element comparison on request. Deliver the report in the conversation and offer to save it as a file.
 
 ## Budget and conduct
 
 - **Per assessment: 3 `search_patents`, 2 `fetch_patent_text` (one for search hits, one for citation finds), and 2 `get_citations` calls.** These hit a metered patent-data provider; quality comes from well-planned facets, the citation trail, and careful reading — not volume. `lookup_patent` and `validate_query` are free. Go beyond the budget only if the user explicitly asks for a deeper search.
 - If `get_citations` isn't available (older connector), skip the citation trail and say so in the search summary.
 - Every UCID, title, and claim you cite must come from a tool result in this session — never from memory.
-- If a tool errors, report the actual error; on auth errors stop.
+- If a tool errors, explain its actual effect on the search in plain language; do not dump internal diagnostics unless requested. On auth errors stop.
 - Never display the API key.
