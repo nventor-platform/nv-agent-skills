@@ -1,0 +1,12 @@
+{
+  "name": "nventor-agent",
+  "version": "1.0.0",
+  "description": "Prepare a saved NVENTOR assessment, confirm on NVENTOR, and read the agent's findings in chat.",
+  "author": {
+    "name": "NVENTOR",
+    "url": "https://nventor.io"
+  },
+  "homepage": "https://nventor.io",
+  "license": "UNLICENSED",
+  "keywords": ["nventor", "patents", "prior-art", "assessment"]
+}

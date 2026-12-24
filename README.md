@@ -1,39 +1,24 @@
-# NVENTOR Agent Skills
+# NVENTOR connectors
 
-Run NVENTOR patent workflows — prior-art search and patent-landscape assessment — from your own AI agent (Claude Cowork, Claude Code, Codex CLI, or any [Agent Skills](https://agentskills.io)-compatible tool), powered by the **NVENTOR patent MCP server** (`https://api.nventor.io/mcp`). ChatGPT support is coming soon.
+Choose who does the search and where the results go. Both connectors work independently.
 
-## Install: tell your agent to do it
+| | NVENTOR Patent Research | NVENTOR Agent |
+| --- | --- | --- |
+| URL | `https://api.nventor.io/mcp` | `https://nventor.io/mcp` |
+| Analysis | Your chat model, using your AI subscription | NVENTOR's report agent |
+| Result | In your conversation | Saved in your personal NVENTOR account, with up to five matches in chat |
+| Usage | No NVENTOR report credit. Patent data services may be metered. | An included search or one existing report credit after you confirm in NVENTOR |
+| Optional skill | [prior-art](skills/prior-art/SKILL.md) | [nventor-agent](agent/skills/nventor-agent/SKILL.md) |
+| Example | “Use NVENTOR Patent Research to compare this idea with US patents in chat.” | “Use NVENTOR Agent to save this idea and prepare a report for review.” |
 
-Have your NVENTOR API key ready (`nv-…`, issued by NVENTOR), then paste this into your agent:
+[Connect in Claude](CLAUDE-SETUP.md) · [Install in a coding agent](INSTALL.md)
 
-> Install the NVENTOR prior-art skill and patent connector from
-> https://github.com/nventor-platform/nv-agent-skills — clone the repo and follow its INSTALL.md.
+For manual skill uploads, download [prior-art.zip](https://github.com/nventor-platform/nv-agent-skills/releases/download/v1.1.0/prior-art.zip) or [nventor-agent.zip](https://github.com/nventor-platform/nv-agent-skills/releases/download/v1.1.0/nventor-agent.zip). Keep each ZIP intact. If you already uploaded an earlier skill, replace it and start a new chat.
 
-Your agent handles the rest — copying the skill into place, configuring the connector, and verifying — asking you only for the API key and permission to edit its config. [`INSTALL.md`](./INSTALL.md) contains the agent-facing instructions for every supported environment (Cowork/Desktop, Claude Code, Codex).
+## What to expect
 
-**Claude Code shortcut** (no agent-driven install needed):
+**Patent Research** uses NVENTOR's search, lookup, patent text, citations and query validation tools. The chat model clarifies your idea, searches by essential concepts, compares the closest documents and explains the evidence. It can also examine a specific publication or compare claims. It builds links for you to open. By default all patent research stays within NVENTOR. Other tools the chat host offers remain under your control.
 
-```
-/plugin marketplace add nventor-platform/nv-agent-skills
-/plugin install nventor@nventor
-export NVENTOR_API_KEY=nv-...   # then restart Claude Code
-```
+**Agent** saves an idea draft when you ask. Review the wording and cost in NVENTOR and select **Generate report** to start. You can return to chat for status, the main findings and a link to the full report. Connecting, saving, reviewing and checking status don't spend a report credit. If an assessment fails, retry from its original review link.
 
-## What you get
-
-- **`prior-art` skill** — two modes, one report:
-  - **Idea mode**: describe an invention in plain language, answer a couple of clarifying questions, and get a hedged patent-landscape report — similar patents, crowdedness, observed gaps.
-  - **Patent mode**: give a patent/application number or paste your own draft claims; the skill splits claim 1 into elements, applies the prior-art cutoff date, and adds an element-by-element coverage table.
-  Both run faceted searches of the US patent corpus and follow the examiner-citation trail of the closest hits.
-- **Patent MCP tools** — `search_patents`, `lookup_patent`, `fetch_patent_text`, `get_citations`, `validate_query` — available to your agent directly for ad-hoc patent questions outside the guided flow.
-
-## Coming soon
-
-- **ChatGPT** — its connector system speaks the same MCP protocol but requires OAuth, which the NVENTOR API doesn't expose yet. The same skill and tools carry over unchanged once it lands.
-- **claude.ai (web)** — gated on the same OAuth work (or Anthropic's header-auth beta reaching your account).
-
-## Notes
-
-- Reports use hedged language and are not legal advice, a legal opinion, or a prediction of examination outcome.
-- Searches consume metered patent-data credits; the skill caps itself at 3 searches, 2 text fetches, and 2 citation lookups per assessment.
-- Keys are issued per client and revocable by NVENTOR; keep yours out of chats and repos.
+The two workflows follow similar research steps. Their rankings can differ because the chat model does its own comparison while the saved report uses NVENTOR's ranking pipeline. Neither provides legal advice or establishes patentability. Share only material you are authorized to submit.
