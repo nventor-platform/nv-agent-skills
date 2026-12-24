@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "assessments": {
+      "type": "http",
+      "url": "https://nventor.io/mcp"
+    }
+  }
+}

@@ -1,5 +1,8 @@
 {
   "name": "nventor",
+  "metadata": {
+    "description": "Research patents in chat or run a saved assessment with NVENTOR’s own agent."
+  },
   "owner": {
     "name": "NVENTOR",
     "url": "https://nventor.io"
@@ -8,9 +11,16 @@
     {
       "name": "nventor",
       "source": "./",
-      "description": "Prior-art patent search and patent-landscape assessment powered by the NVENTOR API.",
+      "description": "Research patents in chat using your own AI model and NVENTOR patent tools.",
       "category": "productivity",
       "tags": ["patents", "prior-art", "patent-search"]
+    },
+    {
+      "name": "nventor-agent",
+      "source": "./agent",
+      "description": "Run NVENTOR’s own assessment after review and read the saved report in chat.",
+      "category": "productivity",
+      "tags": ["patents", "prior-art", "assessment"]
     }
   ]
 }

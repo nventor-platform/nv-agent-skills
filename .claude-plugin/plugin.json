@@ -1,7 +1,7 @@
 {
   "name": "nventor",
-  "displayName": "NVENTOR Patent Tools",
-  "description": "Prior-art patent search and patent-landscape assessment powered by the NVENTOR API. Assess new invention ideas or existing/pending patent applications.",
+  "version": "1.1.0",
+  "description": "Use your chat model and NVENTOR patent tools to research inventions, patent applications and claims in chat.",
   "author": {
     "name": "NVENTOR",
     "url": "https://nventor.io"
